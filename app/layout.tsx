@@ -15,8 +15,10 @@ export const viewport: Viewport = { themeColor: "#3a0d12" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    // suppressHydrationWarning: browser extensions (e.g. Grammarly) add attributes to <html>/<body>
+    // before React hydrates; this ignores those attribute differences on these two tags only.
+    <html lang="en" suppressHydrationWarning>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }

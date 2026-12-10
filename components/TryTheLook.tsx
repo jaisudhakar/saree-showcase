@@ -1,28 +1,28 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
-import DrapedFigure from "./art/DrapedFigure";
-import { FoldedSaree, HangingBlouse, Choker, Jhumkas, Ottiyanam, Bangles } from "./art/Garments";
 import { LOOKS, Look, Piece, inr } from "@/lib/data";
 import { useCarousel } from "@/lib/useCarousel";
 import { useStore, WishButton } from "./Store";
 import { ArrowLeft, ArrowRight, Cart, Plus } from "./Icons";
 import { Eyebrow } from "./SectionHead";
 
-function Thumb({ piece, look }: { piece: Piece; look: Look }) {
-  switch (piece.kind) {
-    case "saree":
-      return <FoldedSaree silk={look.silk} className="thumb-svg" />;
-    case "blouse":
-      return <HangingBlouse color={look.blouse} className="thumb-svg blouse" />;
-    case "choker":
-      return <Choker stone={look.stone} className="thumb-svg" />;
-    case "jhumkas":
-      return <Jhumkas className="thumb-svg" />;
-    case "ottiyanam":
-      return <Ottiyanam className="thumb-svg" />;
-    default:
-      return <Bangles accent={look.bangle} className="thumb-svg" />;
-  }
+/* Detail crops taken from the look photo itself: [x%, y%, zoom%] */
+const CROP: Record<Piece["kind"], [number, number, number]> = {
+  saree: [50, 74, 230],
+  blouse: [50, 21, 300],
+  choker: [50, 14.5, 560],
+  jhumkas: [50, 8.5, 620],
+  ottiyanam: [50, 35, 380],
+  bangles: [0, 50, 480],
+};
+/* Look 2 rests her left hand on her hip, so its bangles are cropped from the other wrist. */
+const CROP_OVERRIDE: Record<number, Partial<Record<Piece["kind"], [number, number, number]>>> = {
+  2: { bangles: [100, 52, 480] },
+};
+
+function Thumb({ piece, index }: { piece: Piece; index: number }) {
+  const [x, y, z] = CROP_OVERRIDE[index]?.[piece.kind] ?? CROP[piece.kind];
+  return <span className="thumb-photo" style={{ backgroundImage: `url(/images/looks/${index}.webp)`, backgroundSize: `${z}% auto`, backgroundPosition: `${x}% ${y}%` }} />;
 }
 
 const swatchOf = (p: Piece, l: Look) => (p.kind === "saree" ? l.silk.body : p.kind === "blouse" ? l.blouse : p.kind === "bangles" ? l.bangle : "#d9a845");
@@ -65,7 +65,8 @@ export default function TryTheLook() {
                     zIndex: 20 - Math.round(a * 2),
                   }}
                 >
-                  <DrapedFigure silk={l.silk} blouse={l.blouse} skin={l.skin} hair={l.hair} pose={l.pose} belt animate={a < 0.5} />
+                  <span className="look-shadow" aria-hidden="true" />
+                  <img src={`/images/looks/${i}.webp`} alt={`${l.name} look: ${l.pieces[0].name}`} className={a < 0.5 ? "on" : ""} draggable={false} loading={a < 2.5 ? "eager" : "lazy"} />
                 </button>
               );
             })}
@@ -107,7 +108,7 @@ export default function TryTheLook() {
                     variants={{ hide: { opacity: 0, x: 24 }, show: { opacity: 1, x: 0 }, out: { opacity: 0, x: -16, transition: { duration: 0.15 } } }}
                   >
                     <div className="piece-thumb">
-                      <Thumb piece={p} look={look} />
+                      <Thumb piece={p} index={c.index} />
                       <span className="piece-n">{i + 1}</span>
                     </div>
                     <div className="piece-info">

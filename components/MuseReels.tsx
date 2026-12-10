@@ -1,7 +1,6 @@
 "use client";
 import { memo, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import Scene from "./art/Scene";
 import { REELS, Reel } from "@/lib/data";
 import { useCarousel, useReducedMotion, useVisible } from "@/lib/useCarousel";
 import { startDrone, stopDrone } from "@/lib/audio";
@@ -12,11 +11,17 @@ const REPEAT = 3;
 const ITEMS = Array.from({ length: REELS.length * REPEAT }, (_, i) => REELS[i % REELS.length]);
 const mmss = (s: number) => `0:${String(s).padStart(2, "0")}`;
 
-const ReelFace = memo(function ReelFace({ reel, live, seed }: { reel: Reel; live: boolean; seed: number }) {
+const ReelFace = memo(function ReelFace({ reel, live }: { reel: Reel; live: boolean }) {
+  const n = REELS.indexOf(reel);
+  const poster = `/images/reels/${n}.webp`;
   return (
     <>
       <div className={`reel-media${live ? " live" : ""}`}>
-        <Scene kind={reel.scene} tone={reel.tone} figure={{ ...reel.figure, animate: live }} w={225} fh={0.84} petals={live && reel.scene !== "sea"} seed={seed} />
+        {live ? (
+          <video src={`/videos/reel-${n}.mp4`} poster={poster} autoPlay muted loop playsInline preload="auto" aria-hidden="true" />
+        ) : (
+          <img src={poster} alt="" loading="lazy" draggable={false} />
+        )}
       </div>
       <div className="reel-top">
         <span className="reel-no">
@@ -115,7 +120,7 @@ export default function MuseReels() {
                 else c.goTo(i);
               }}
             >
-              <ReelFace reel={r} live={center} seed={i % REELS.length + 20} />
+              <ReelFace reel={r} live={center} />
               {center && (
                 <>
                   <button className="reel-play" aria-label={`Watch ${r.title} full screen`}>
@@ -174,7 +179,7 @@ function FullReel({ reel, onClose }: { reel: Reel; onClose: () => void }) {
       <motion.div className="full-card" initial={{ scale: 0.85, y: 40 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, opacity: 0 }} transition={{ type: "spring", damping: 24, stiffness: 220 }} onClick={(e) => e.stopPropagation()}>
         <AnimatePresence mode="wait">
           <motion.div key={cur.no} className="full-inner" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <ReelFace reel={cur} live seed={i + 20} />
+            <ReelFace reel={cur} live />
           </motion.div>
         </AnimatePresence>
         <span className="reel-progress full">

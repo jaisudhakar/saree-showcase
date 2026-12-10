@@ -227,11 +227,11 @@ export interface Reel {
   figure: FigureProps;
 }
 export const REELS: Reel[] = [
-  { no: "01", dur: 16, fabric: "Tissue Kanjivaram", title: "Ponni Kanjivaram", place: "Lamp room, Kanchipuram", scene: "lamps", pitch: 138.59, figure: { silk: { body: "#7a2c8c", accent: "#e0b44a", border: "#d9a845", weave: "brocade" }, blouse: "#d9a845", hair: "bun", skin: SKIN.warm } },
-  { no: "02", dur: 31, fabric: "Hand-block cotton", title: "Marina Morning", place: "Mylapore to the sea", scene: "sea", pitch: 146.83, figure: { silk: { body: "#f1e6cf", accent: "#7a1424", border: "#7a1424", weave: "floral" }, blouse: "#7a1424", hair: "open", skin: SKIN.deep } },
-  { no: "03", dur: 17, fabric: "Banarasi katan", title: "Kaali Banarasi", place: "Studio, Varanasi red", scene: "studio", tone: "#5a1410", pitch: 130.81, figure: { silk: { body: "#1a1414", accent: "#d9a845", border: "#d9a845", weave: "brocade" }, blouse: "#7a1424", hair: "bun", skin: SKIN.honey } },
-  { no: "04", dur: 15, fabric: "Kanjivaram silk", title: "Pachai Pattu", place: "The bride's chamber", scene: "courtyard", tone: "#f1e3c4", pitch: 155.56, figure: { silk: { body: "#f2d24a", accent: "#2f8a3a", border: "#2f8a3a", weave: "temple" }, blouse: "#2f8a3a", hair: "braid", skin: SKIN.light, belt: true } },
-  { no: "05", dur: 38, fabric: "Georgette silk", title: "Galli Sindoor", place: "Old-city lanes", scene: "lane", pitch: 123.47, figure: { silk: { body: "#c4162f", accent: "#e8b84a", border: "#e8b84a", weave: "plain" }, blouse: "#c4162f", hair: "open", skin: SKIN.warm, pose: "hip" } },
+  { no: "01", dur: 12, fabric: "Tissue Kanjivaram", title: "Ponni Kanjivaram", place: "Lamp room, Kanchipuram", scene: "lamps", pitch: 138.59, figure: { silk: { body: "#7a2c8c", accent: "#e0b44a", border: "#d9a845", weave: "brocade" }, blouse: "#d9a845", hair: "bun", skin: SKIN.warm } },
+  { no: "02", dur: 18, fabric: "Hand-block cotton", title: "Marina Morning", place: "Mylapore to the sea", scene: "sea", pitch: 146.83, figure: { silk: { body: "#f1e6cf", accent: "#7a1424", border: "#7a1424", weave: "floral" }, blouse: "#7a1424", hair: "open", skin: SKIN.deep } },
+  { no: "03", dur: 12, fabric: "Banarasi katan", title: "Kaali Banarasi", place: "Studio, Varanasi red", scene: "studio", tone: "#5a1410", pitch: 130.81, figure: { silk: { body: "#1a1414", accent: "#d9a845", border: "#d9a845", weave: "brocade" }, blouse: "#7a1424", hair: "bun", skin: SKIN.honey } },
+  { no: "04", dur: 12, fabric: "Kanjivaram silk", title: "Pachai Pattu", place: "The bride's chamber", scene: "courtyard", tone: "#f1e3c4", pitch: 155.56, figure: { silk: { body: "#f2d24a", accent: "#2f8a3a", border: "#2f8a3a", weave: "temple" }, blouse: "#2f8a3a", hair: "braid", skin: SKIN.light, belt: true } },
+  { no: "05", dur: 18, fabric: "Georgette silk", title: "Galli Sindoor", place: "Old-city lanes", scene: "lane", pitch: 123.47, figure: { silk: { body: "#c4162f", accent: "#e8b84a", border: "#e8b84a", weave: "plain" }, blouse: "#c4162f", hair: "open", skin: SKIN.warm, pose: "hip" } },
 ];
 
 /* ------------------------------------------------------------------ */

@@ -1,7 +1,7 @@
 "use client";
 import { useRef } from "react";
 import { motion } from "framer-motion";
-import Showroom from "./art/Showroom";
+import { useReducedMotion } from "@/lib/useCarousel";
 import Ticker from "./Ticker";
 import { ArrowUpRight } from "./Icons";
 
@@ -9,6 +9,7 @@ const words = ["Woven", "for", "the", "Divine."];
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
   const onMove = (e: React.PointerEvent) => {
     const el = ref.current;
     if (!el || e.pointerType !== "mouse") return;
@@ -19,7 +20,13 @@ export default function Hero() {
   return (
     <section id="home" className="hero" ref={ref} onPointerMove={onMove}>
       <div className="hero-bg">
-        <Showroom className="hero-svg" />
+        <div className="hero-media">
+          {reduced ? (
+            <img src="/images/hero.webp" alt="" className="hero-video" />
+          ) : (
+            <video className="hero-video" src="/videos/hero.mp4" poster="/images/hero.webp" autoPlay muted loop playsInline preload="auto" aria-hidden="true" />
+          )}
+        </div>
       </div>
       <div className="hero-shade" />
       <div className="hero-content">

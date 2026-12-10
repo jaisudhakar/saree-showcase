@@ -1,7 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
 import { useId } from "react";
-import Scene from "./art/Scene";
 import { MOODS } from "@/lib/data";
 import { Eyebrow } from "./SectionHead";
 
@@ -32,9 +31,8 @@ function ArchWindow({ i }: { i: number }) {
             </linearGradient>
           </defs>
           <g clipPath={`url(#${id}-c)`}>
-            <svg x="0" y="0" width="180" height="330" viewBox="0 0 180 330">
-              <Scene kind={m.scene} tone={m.tone} figure={{ ...m.figure, animate: true }} w={180} fh={0.86} fx={0.5} seed={i + 2} />
-            </svg>
+            <rect width="180" height="330" fill={m.tone ?? "#3a1a12"} />
+            <image className="arch-img" href={`/images/moods/${i}.webp`} x="0" y="0" width="180" height="330" preserveAspectRatio="xMidYMid slice" />
             <rect className="arch-shine" x="-120" y="0" width="60" height="330" fill="#fff" opacity=".22" transform="skewX(-18)" />
           </g>
           <path d={ARCH} fill="none" stroke={`url(#${id}-g)`} strokeWidth="3.2" />

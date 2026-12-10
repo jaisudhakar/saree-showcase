@@ -4,10 +4,9 @@ A heritage silk-store landing page built from the section prompts in
 [alagappan567/noolam-saree-showcase](https://github.com/alagappan567/noolam-saree-showcase)
 (that repo holds only screenshots and prompts, no code).
 
-Every image is an **original illustration drawn in code** (SVG): draped figures, sarees on
-hangers, blouses, jewellery, the showroom, and the lifestyle backdrops. So the site has no
-external image dependencies. The film and reel "sound" is a tanpura-style drone generated
-with WebAudio.
+The photography and video are **AI-generated with Kling** (Kling Image 4.0 stills, Kling Video 3.0
+Turbo clips) and saved in the repo, so the site has no external image dependencies. The film
+and reel "sound" is a tanpura-style drone generated with WebAudio.
 
 ## Sections
 
@@ -39,12 +38,22 @@ Stack: Next.js (App Router, static export), React, TypeScript, framer-motion, pl
 ## Where things live
 
 - `lib/data.ts` – all products, looks, reels, bridal pieces and copy (edit names/prices/colours here)
-- `components/art/` – the illustration kit (`DrapedFigure`, `Garments`, `Showroom`, `Scene`, `fabric` weaves)
 - `components/*.tsx` – one file per section
 - `app/globals.css` – house style (maroon · temple gold · ivory) and every keyframe
+- `public/images/` – generated stills, exported as WebP:
+  - `hero.webp` – showroom (also the hero video poster)
+  - `moods/0-5` – Six Moods arches · `bridal/0-6` – Bridal arches
+  - `looks/0-7` – Try the Look models, background removed (index = order in `LOOKS`); the
+    "In this look" thumbnails are crops of these, set in `CROP` in `TryTheLook.tsx`
+  - `pick/0-7` – Pick a Silk models, background removed
+  - `rack/<id>` – sarees, half sarees and blouses on hangers, background removed (file name = rack item `id`)
+  - `film/0-4` – Muse Film scenes · `life/0-6` – lifestyle columns beside the film (count set in `LIFE_PHOTOS`)
+  - `reels/0-4` – reel posters
+- `public/videos/` – `hero.mp4` and `reel-0…4.mp4`, short clips looped forward-and-back
+- `components/art/` – the earlier SVG illustration kit; only its types are still used by `lib/data.ts`
 
-### Using real photos instead
+### Replacing an image
 
-Each section takes its art from one component, so swapping in photography is local. For example,
-replace `<DrapedFigure …/>` in `TryTheLook.tsx` / `PickASilk.tsx` with an `<img>` of a cut-out
-model, or `<Scene …/>` in `MuseFilm.tsx` with a `<video>`.
+Keep the file name and drop in a new file of the same shape (portrait for looks, moods, bridal,
+reels and lifestyle; landscape for hero and film). Cut-out folders (`looks`, `pick`, `rack`) need a
+transparent background.

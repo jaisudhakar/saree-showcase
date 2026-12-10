@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
-import { HangingBlouse, HangingHalfSaree, HangingSaree } from "./art/Garments";
 import { RACK, RACK_FILTERS, RackItem, inr } from "@/lib/data";
 import { useStore, WishButton } from "./Store";
 import { ArrowLeft, ArrowRight, Close, Pin } from "./Icons";
@@ -9,12 +8,9 @@ import { Eyebrow } from "./SectionHead";
 
 const swatch = (r: RackItem) => r.silk?.body ?? r.color ?? "#8b1a2b";
 
-function Art({ item, view = "front", className }: { item: RackItem; view?: "front" | "back"; className?: string }) {
-  if (item.cat === "silk") return <HangingSaree silk={item.silk!} view={view} className={className} />;
-  if (item.cat === "half") return <HangingHalfSaree silk={item.silk!} davani={item.davani!} view={view} className={className} />;
-  return <HangingBlouse color={item.color!} sleeve={item.sleeve} view={view} className={className} />;
+function Art({ item, className }: { item: RackItem; className?: string }) {
+  return <img src={`/images/rack/${item.id}.webp`} alt={item.name} className={`rack-img ${item.cat.includes("blouse") ? "blouse" : ""} ${className ?? ""}`} draggable={false} loading="lazy" />;
 }
-
 
 export default function Rack() {
   const [filter, setFilter] = useState("silk");
@@ -132,19 +128,17 @@ export default function Rack() {
 
       <div className="rack-foot container">
         <span>Explore the collection · {n} pieces</span>
-        <span>Illustrated studio imagery · Demo collection</span>
+        <span>AI-generated studio imagery · Demo collection</span>
       </div>
     </section>
   );
 }
 
 function Detail({ item, onClose, onPrev, onNext }: { item: RackItem; onClose: () => void; onPrev: () => void; onNext: () => void }) {
-  const [view, setView] = useState<"front" | "back">("front");
   const [size, setSize] = useState<number | null>(null);
   const { add, toast } = useStore();
 
   useEffect(() => {
-    setView("front");
     setSize(null);
   }, [item.id]);
 
@@ -172,8 +166,8 @@ function Detail({ item, onClose, onPrev, onNext }: { item: RackItem; onClose: ()
 
       <motion.div layoutId={`rack-${item.id}`} className={`detail-art ${item.cat.includes("blouse") ? "is-blouse" : ""}`} transition={{ type: "spring", stiffness: 160, damping: 22 }}>
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={view} className="flip" initial={{ rotateY: -90 }} animate={{ rotateY: 0 }} exit={{ rotateY: 90 }} transition={{ duration: 0.28 }}>
-            <Art item={item} view={view} />
+          <motion.div key={item.id} className="flip" initial={{ rotateY: -70, opacity: 0 }} animate={{ rotateY: 0, opacity: 1 }} exit={{ rotateY: 70, opacity: 0 }} transition={{ duration: 0.3 }}>
+            <Art item={item} />
           </motion.div>
         </AnimatePresence>
       </motion.div>
@@ -181,13 +175,7 @@ function Detail({ item, onClose, onPrev, onNext }: { item: RackItem; onClose: ()
       <motion.div className="detail-info" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0, transition: { delay: 0.15 } }} exit={{ opacity: 0 }}>
         <h3>NOOLAM {item.name}</h3>
         <p className="detail-price">{inr(item.price, true)}</p>
-        <div className="seg" role="group" aria-label="View">
-          {(["front", "back"] as const).map((v) => (
-            <button key={v} className={view === v ? "on" : ""} onClick={() => setView(v)} aria-pressed={view === v}>
-              <span>{v}</span>
-            </button>
-          ))}
-        </div>
+        <p className="detail-fabric">{item.cat === "silk" ? "Pure silk · 6.2 m with running blouse" : item.cat === "half" ? "Pavadai, davani & blouse piece" : "Stitched silk blouse · made to measure"}</p>
         <div className="sizes" role="group" aria-label={item.cat.includes("blouse") ? "Size" : "Blouse size"}>
           {[34, 36, 38, 40, 42].map((s) => (
             <button key={s} className={size === s ? "on" : ""} onClick={() => setSize(s)} aria-pressed={size === s}>

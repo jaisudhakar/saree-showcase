@@ -1,18 +1,20 @@
 "use client";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import Scene from "./art/Scene";
-import { FILM, LIFESTYLE } from "@/lib/data";
+import { FILM } from "@/lib/data";
 import { useInterval, useReducedMotion, useVisible } from "@/lib/useCarousel";
 import { startDrone, stopDrone } from "@/lib/audio";
 import { ArrowUpRight, SoundOff, SoundOn } from "./Icons";
 import { Eyebrow } from "./SectionHead";
 
+/** Number of lifestyle photos in public/images/life (0.webp … n-1.webp). */
+const LIFE_PHOTOS = 7;
+
 function Column({ dir, offset }: { dir: "up" | "down"; offset: number }) {
-  const shots = [...LIFESTYLE.slice(offset), ...LIFESTYLE.slice(0, offset)];
-  const cards = shots.map((s, i) => (
+  const order = Array.from({ length: LIFE_PHOTOS }, (_, i) => (i + offset) % LIFE_PHOTOS);
+  const cards = order.map((n, i) => (
     <div key={i} className="life-card">
-      <Scene kind={s.scene} tone={s.tone} figure={{ ...s.figure, animate: false }} w={300} fh={0.86} seed={i + offset * 7 + 3} />
+      <img src={`/images/life/${n}.webp`} alt="" loading="lazy" draggable={false} />
     </div>
   ));
   return (
@@ -64,7 +66,7 @@ export default function MuseFilm() {
             <AnimatePresence initial={false}>
               <motion.div key={shot} className="shot" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.1 }}>
                 <div className="kenburns" style={{ animationName: shot % 2 ? "kb-b" : "kb-a" }}>
-                  <Scene kind={s.scene} tone={s.tone} figure={s.figure} w={711} fh={0.92} fx={s.fx} petals={shot === 2 || shot === 4} seed={shot + 11} />
+                  <img src={`/images/film/${shot}.webp`} alt={`${s.caption.join(" ")}`} draggable={false} />
                 </div>
                 <motion.p className="film-cap" initial={{ opacity: 0, y: 10, letterSpacing: "0.3em" }} animate={{ opacity: 1, y: 0, letterSpacing: "0.02em" }} transition={{ delay: 0.5, duration: 1.2 }}>
                   <small>{s.caption[0]}</small>
@@ -100,7 +102,7 @@ export default function MuseFilm() {
           </span>
         </a>
       </div>
-      <Column dir="down" offset={4} />
+      <Column dir="down" offset={3} />
     </section>
   );
 }

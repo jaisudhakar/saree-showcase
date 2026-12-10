@@ -1,6 +1,5 @@
 "use client";
 import { useRef, useState } from "react";
-import DrapedFigure from "./art/DrapedFigure";
 import { SILK_CARDS, SilkCard, inr } from "@/lib/data";
 import { useCarousel } from "@/lib/useCarousel";
 import { useStore, WishButton } from "./Store";
@@ -60,7 +59,7 @@ function Card({ card, i, center, onPick, wasDrag }: { card: SilkCard; i: number;
           }}
         >
           <div key={poke?.k ?? 0} className={poke ? "poked" : ""}>
-            <DrapedFigure {...card.figure} animate={center} />
+            <img src={`/images/pick/${i}.webp`} alt={`Model in the ${card.title.join(" ")} silk saree`} className={center ? "on" : ""} draggable={false} />
           </div>
           {poke && <span key={`r${poke.k}`} className="ripple" style={{ left: poke.x, top: poke.y }} />}
         </button>

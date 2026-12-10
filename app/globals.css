@@ -490,9 +490,18 @@ svg {
   inset: -2%;
   animation: hero-zoom 16s var(--ease) both;
 }
-.hero-svg {
+.hero-media {
+  position: absolute;
+  inset: -3%;
+  transform: translate(calc(var(--mx, 0) * -26px), calc(var(--my, 0) * -12px));
+  transition: transform 0.8s var(--ease);
+}
+.hero-video {
+  display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
 }
 @keyframes hero-zoom {
   from {
@@ -839,6 +848,14 @@ svg {
 .arch-shine {
   transform: skewX(-18deg) translateX(0);
 }
+.arch-img {
+  transform-box: fill-box;
+  transform-origin: 50% 60%;
+  transition: transform 1.2s var(--ease);
+}
+.arch:hover .arch-img {
+  transform: scale(1.08);
+}
 .arch:hover .arch-shine {
   animation: shine 1.2s var(--ease);
 }
@@ -894,7 +911,7 @@ svg {
   position: absolute;
   left: 50%;
   bottom: 10px;
-  width: 206px;
+  width: auto;
   padding: 0;
   border: 0;
   background: none;
@@ -910,9 +927,34 @@ svg {
 .dragging .bride {
   transition: none !important;
 }
-.look-fig svg {
-  width: 100%;
-  height: auto;
+.look-fig img {
+  display: block;
+  height: 520px;
+  width: auto;
+  max-width: none;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+}
+.look-fig img.on {
+  animation: breathe 6s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: rotate(-0.35deg) translateY(0);
+  }
+  50% {
+    transform: rotate(0.35deg) translateY(-3px);
+  }
+}
+.look-shadow {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -6px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(60, 30, 10, 0.28), transparent);
 }
 .look-foot {
   display: grid;
@@ -995,14 +1037,14 @@ svg {
   place-items: center;
   overflow: hidden;
 }
-.thumb-svg {
-  width: 82%;
-  height: 82%;
+.thumb-photo {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  transition: transform 0.4s var(--ease);
 }
-.thumb-svg.blouse {
-  width: 112%;
-  height: auto;
-  margin-top: 54%;
+.piece:hover .thumb-photo {
+  transform: scale(1.12);
 }
 .piece-n {
   position: absolute;
@@ -1173,8 +1215,8 @@ svg {
 .silk-model {
   position: absolute;
   left: 50%;
-  bottom: 38px;
-  width: 140px;
+  bottom: 30px;
+  width: auto;
   padding: 0;
   border: 0;
   background: none;
@@ -1182,9 +1224,15 @@ svg {
   filter: drop-shadow(0 20px 16px rgba(0, 0, 0, 0.32));
   cursor: pointer;
 }
-.silk-model svg {
-  width: 100%;
-  height: auto;
+.silk-model img {
+  display: block;
+  height: 330px;
+  width: auto;
+  max-width: none;
+  transform-origin: 50% 100%;
+}
+.silk-model img.on {
+  animation: breathe 6s ease-in-out infinite;
 }
 .poked {
   transform-origin: 50% 100%;
@@ -1392,7 +1440,7 @@ svg {
   transform: scale(1.16) translateY(14px);
   filter: drop-shadow(0 26px 22px rgba(40, 20, 10, 0.3));
 }
-.hanger.hot .hanger-art svg {
+.hanger.hot .hanger-art img {
   transform-origin: 50% 2%;
   animation: swing 1.8s ease-in-out infinite;
 }
@@ -1405,9 +1453,15 @@ svg {
     transform: rotate(2.2deg);
   }
 }
-.hanger-art svg {
+.rack-img {
+  display: block;
   width: 100%;
   height: auto;
+  margin: 0 auto;
+  pointer-events: none;
+}
+.rack-img.blouse {
+  width: 86%;
 }
 .rail-label {
   height: 26px;
@@ -1447,16 +1501,22 @@ svg {
   background: rgba(255, 255, 255, 0.72);
 }
 .detail-art.is-blouse {
-  margin-bottom: -150px;
+  width: 300px;
 }
 .detail-art {
   width: 250px;
   perspective: 1000px;
   filter: drop-shadow(0 26px 24px rgba(40, 20, 10, 0.28));
 }
-.detail-art svg {
-  width: 100%;
-  height: auto;
+.detail-art .rack-img {
+  max-height: 52vh;
+  width: auto;
+  max-width: 100%;
+}
+.detail-fabric {
+  margin: 10px 0 16px;
+  font-size: 0.82rem;
+  color: var(--muted);
 }
 .flip {
   transform-style: preserve-3d;
@@ -1634,9 +1694,11 @@ svg {
   box-shadow: 0 18px 30px -18px rgba(60, 20, 10, 0.5);
   flex: none;
 }
-.life-card svg {
+.life-card img {
+  display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 .muse-center {
   display: flex;
@@ -1704,9 +1766,11 @@ svg {
   animation-timing-function: ease-out;
   animation-fill-mode: both;
 }
-.kenburns svg {
+.kenburns img {
+  display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 @keyframes kb-a {
   from {
@@ -1874,12 +1938,12 @@ svg {
   position: absolute;
   inset: 0;
 }
-.reel-media svg {
+.reel-media img,
+.reel-media video {
+  display: block;
   width: 100%;
   height: 100%;
-}
-.reel-media.live svg {
-  animation: kb-a 16s ease-out both;
+  object-fit: cover;
 }
 .reel::after,
 .full-inner::after {
@@ -2124,9 +2188,17 @@ svg {
   box-shadow: 0 30px 40px -26px rgba(60, 20, 10, 0.5);
   transition: box-shadow 0.6s;
 }
-.bride-arch svg {
+.bride-arch img {
+  display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  transform: scale(1.04);
+  transition: transform 1.4s var(--ease);
+}
+.bride.center .bride-arch img {
+  transform: scale(1.1);
 }
 .bride.center .bride-arch {
   box-shadow:
@@ -2681,8 +2753,8 @@ svg {
     height: 520px;
     margin-top: 0;
   }
-  .look-fig {
-    width: 190px;
+  .look-fig img {
+    height: 480px;
   }
   .look-foot {
     grid-template-columns: auto 1fr auto;

@@ -1,6 +1,5 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
-import Scene from "./art/Scene";
 import { BRIDAL, inr } from "@/lib/data";
 import { useCarousel } from "@/lib/useCarousel";
 import { useStore, WishButton } from "./Store";
@@ -41,7 +40,7 @@ export default function Bridal() {
               }}
             >
               <div className="bride-arch">
-                <Scene kind={b.scene} tone={b.tone} figure={{ ...b.figure, animate: center }} w={260} fh={0.78} petals={center} seed={i + 40} />
+                <img src={`/images/bridal/${i}.webp`} alt={`${b.name} bridal ${b.fabric} saree`} className={center ? "on" : ""} draggable={false} loading={a < 2.5 ? "eager" : "lazy"} />
               </div>
               {b.off && <span className="tag">−{b.off}%</span>}
             </button>

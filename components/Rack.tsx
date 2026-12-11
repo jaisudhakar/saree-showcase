@@ -9,7 +9,7 @@ import { Eyebrow } from "./SectionHead";
 const swatch = (r: RackItem) => r.silk?.body ?? r.color ?? "#8b1a2b";
 
 function Art({ item, className }: { item: RackItem; className?: string }) {
-  return <img src={`/images/rack/${item.id}.webp`} alt={item.name} className={`rack-img ${item.cat.includes("blouse") ? "blouse" : ""} ${className ?? ""}`} draggable={false} loading="lazy" />;
+  return <img src={`images/rack/${item.id}.webp`} alt={item.name} className={`rack-img ${item.cat.includes("blouse") ? "blouse" : ""} ${className ?? ""}`} draggable={false} loading="lazy" />;
 }
 
 export default function Rack() {

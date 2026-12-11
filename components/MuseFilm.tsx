@@ -14,7 +14,7 @@ function Column({ dir, offset }: { dir: "up" | "down"; offset: number }) {
   const order = Array.from({ length: LIFE_PHOTOS }, (_, i) => (i + offset) % LIFE_PHOTOS);
   const cards = order.map((n, i) => (
     <div key={i} className="life-card">
-      <img src={`/images/life/${n}.webp`} alt="" loading="lazy" draggable={false} />
+      <img src={`images/life/${n}.webp`} alt="" loading="lazy" draggable={false} />
     </div>
   ));
   return (
@@ -66,7 +66,7 @@ export default function MuseFilm() {
             <AnimatePresence initial={false}>
               <motion.div key={shot} className="shot" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.1 }}>
                 <div className="kenburns" style={{ animationName: shot % 2 ? "kb-b" : "kb-a" }}>
-                  <img src={`/images/film/${shot}.webp`} alt={`${s.caption.join(" ")}`} draggable={false} />
+                  <img src={`images/film/${shot}.webp`} alt={`${s.caption.join(" ")}`} draggable={false} />
                 </div>
                 <motion.p className="film-cap" initial={{ opacity: 0, y: 10, letterSpacing: "0.3em" }} animate={{ opacity: 1, y: 0, letterSpacing: "0.02em" }} transition={{ delay: 0.5, duration: 1.2 }}>
                   <small>{s.caption[0]}</small>

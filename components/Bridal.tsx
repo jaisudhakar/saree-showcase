@@ -40,7 +40,7 @@ export default function Bridal() {
               }}
             >
               <div className="bride-arch">
-                <img src={`/images/bridal/${i}.webp`} alt={`${b.name} bridal ${b.fabric} saree`} className={center ? "on" : ""} draggable={false} loading={a < 2.5 ? "eager" : "lazy"} />
+                <img src={`images/bridal/${i}.webp`} alt={`${b.name} bridal ${b.fabric} saree`} className={center ? "on" : ""} draggable={false} loading={a < 2.5 ? "eager" : "lazy"} />
               </div>
               {b.off && <span className="tag">−{b.off}%</span>}
             </button>

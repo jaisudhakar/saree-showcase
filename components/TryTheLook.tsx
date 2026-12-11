@@ -22,7 +22,7 @@ const CROP_OVERRIDE: Record<number, Partial<Record<Piece["kind"], [number, numbe
 
 function Thumb({ piece, index }: { piece: Piece; index: number }) {
   const [x, y, z] = CROP_OVERRIDE[index]?.[piece.kind] ?? CROP[piece.kind];
-  return <span className="thumb-photo" style={{ backgroundImage: `url(/images/looks/${index}.webp)`, backgroundSize: `${z}% auto`, backgroundPosition: `${x}% ${y}%` }} />;
+  return <span className="thumb-photo" style={{ backgroundImage: `url(images/looks/${index}.webp)`, backgroundSize: `${z}% auto`, backgroundPosition: `${x}% ${y}%` }} />;
 }
 
 const swatchOf = (p: Piece, l: Look) => (p.kind === "saree" ? l.silk.body : p.kind === "blouse" ? l.blouse : p.kind === "bangles" ? l.bangle : "#d9a845");
@@ -66,7 +66,7 @@ export default function TryTheLook() {
                   }}
                 >
                   <span className="look-shadow" aria-hidden="true" />
-                  <img src={`/images/looks/${i}.webp`} alt={`${l.name} look: ${l.pieces[0].name}`} className={a < 0.5 ? "on" : ""} draggable={false} loading={a < 2.5 ? "eager" : "lazy"} />
+                  <img src={`images/looks/${i}.webp`} alt={`${l.name} look: ${l.pieces[0].name}`} className={a < 0.5 ? "on" : ""} draggable={false} loading={a < 2.5 ? "eager" : "lazy"} />
                 </button>
               );
             })}

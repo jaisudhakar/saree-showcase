@@ -47,9 +47,8 @@ The site is fully static (`output: "export"`), so any cPanel shared hosting work
    and `.htaccess` must sit directly in `public_html`. Then delete the zip.
 5. Turn on HTTPS: **SSL/TLS Status → Run AutoSSL**. Then uncomment the "Force HTTPS" block in `.htaccess`.
 
-The site must be served from the root of a domain or subdomain (`noolam.com` or `shop.noolam.com`). It will not
-work from a subfolder like `example.com/noolam`, because asset paths start with `/`. To use a subfolder, set
-`basePath: "/noolam"` in `next.config.mjs` and add the same prefix to the `/images/…` and `/videos/…` paths.
+All asset paths in the build are relative, so `out/` works from a domain root (`noolam.com`), a subdomain,
+a subfolder (`example.com/noolam/`), or simply by double-clicking `out/index.html` on your computer.
 
 `public/.htaccess` sets the video, WebP and font types, gzip compression, long caching for hashed build
 files, and the 404 page.

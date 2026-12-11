@@ -32,7 +32,7 @@ function ArchWindow({ i }: { i: number }) {
           </defs>
           <g clipPath={`url(#${id}-c)`}>
             <rect width="180" height="330" fill={m.tone ?? "#3a1a12"} />
-            <image className="arch-img" href={`/images/moods/${i}.webp`} x="0" y="0" width="180" height="330" preserveAspectRatio="xMidYMid slice" />
+            <image className="arch-img" href={`images/moods/${i}.webp`} x="0" y="0" width="180" height="330" preserveAspectRatio="xMidYMid slice" />
             <rect className="arch-shine" x="-120" y="0" width="60" height="330" fill="#fff" opacity=".22" transform="skewX(-18)" />
           </g>
           <path d={ARCH} fill="none" stroke={`url(#${id}-g)`} strokeWidth="3.2" />

@@ -22,9 +22,9 @@ export default function Hero() {
       <div className="hero-bg">
         <div className="hero-media">
           {reduced ? (
-            <img src="/images/hero.webp" alt="" className="hero-video" />
+            <img src="images/hero.webp" alt="" className="hero-video" />
           ) : (
-            <video className="hero-video" src="/videos/hero.mp4" poster="/images/hero.webp" autoPlay muted loop playsInline preload="auto" aria-hidden="true" />
+            <video className="hero-video" src="videos/hero.mp4" poster="images/hero.webp" autoPlay muted loop playsInline preload="auto" aria-hidden="true" />
           )}
         </div>
       </div>

@@ -13,12 +13,12 @@ const mmss = (s: number) => `0:${String(s).padStart(2, "0")}`;
 
 const ReelFace = memo(function ReelFace({ reel, live }: { reel: Reel; live: boolean }) {
   const n = REELS.indexOf(reel);
-  const poster = `/images/reels/${n}.webp`;
+  const poster = `images/reels/${n}.webp`;
   return (
     <>
       <div className={`reel-media${live ? " live" : ""}`}>
         {live ? (
-          <video src={`/videos/reel-${n}.mp4`} poster={poster} autoPlay muted loop playsInline preload="auto" aria-hidden="true" />
+          <video src={`videos/reel-${n}.mp4`} poster={poster} autoPlay muted loop playsInline preload="auto" aria-hidden="true" />
         ) : (
           <img src={poster} alt="" loading="lazy" draggable={false} />
         )}

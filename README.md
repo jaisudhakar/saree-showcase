@@ -35,6 +35,25 @@ npm run build    # static export to ./out (deploy anywhere: Netlify, Vercel, Git
 
 Stack: Next.js (App Router, static export), React, TypeScript, framer-motion, plain CSS.
 
+## Put it live on cPanel
+
+The site is fully static (`output: "export"`), so any cPanel shared hosting works. No Node.js is needed on the server.
+
+1. Build: `npm install`, then `npm run build`. The whole site is now in `out/`, including `.htaccess`.
+2. Zip the **contents** of `out/` (not the folder itself): `cd out && zip -r ../noolam-cpanel.zip .`
+3. In cPanel, open **File Manager → public_html** (or the folder of an addon domain or subdomain). Use
+   **Settings → Show Hidden Files** so `.htaccess` is visible. Move any old `index.html` or `index.php` out of the way.
+4. **Upload** `noolam-cpanel.zip`, then right-click it → **Extract**. `index.html`, `_next/`, `images/`, `videos/`
+   and `.htaccess` must sit directly in `public_html`. Then delete the zip.
+5. Turn on HTTPS: **SSL/TLS Status → Run AutoSSL**. Then uncomment the "Force HTTPS" block in `.htaccess`.
+
+The site must be served from the root of a domain or subdomain (`noolam.com` or `shop.noolam.com`). It will not
+work from a subfolder like `example.com/noolam`, because asset paths start with `/`. To use a subfolder, set
+`basePath: "/noolam"` in `next.config.mjs` and add the same prefix to the `/images/…` and `/videos/…` paths.
+
+`public/.htaccess` sets the video, WebP and font types, gzip compression, long caching for hashed build
+files, and the 404 page.
+
 ## Where things live
 
 - `lib/data.ts` – all products, looks, reels, bridal pieces and copy (edit names/prices/colours here)
